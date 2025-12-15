@@ -1,0 +1,6 @@
+cryptography
+keyring
+click
+python-dotenv
+pytest
+flask

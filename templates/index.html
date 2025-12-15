@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Secure | Premium Encryption</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h1>File Secure</h1>
+            </div>
+            <div class="status-pill" id="key-status-pill">
+                <span class="status-dot"></span>
+                <span id="status-text">Checking Key...</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="dashboard">
+                <div class="card key-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-key"></i> Key Management</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="description">A master key is required to encrypt and decrypt files. Ensure your key is generated and stored securely.</p>
+                        <div class="key-status-details">
+                            <div class="status-item" id="status-keyring">
+                                <i class="fa-regular fa-circle"></i> OS Keyring
+                            </div>
+                            <div class="status-item" id="status-env">
+                                <i class="fa-regular fa-circle"></i> Env Variable
+                            </div>
+                            <div class="status-item" id="status-file">
+                                <i class="fa-regular fa-circle"></i> Key File
+                            </div>
+                        </div>
+                        <button id="btn-generate-key" class="btn btn-primary">
+                            <i class="fa-solid fa-plus"></i> Generate New Key
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <div class="card action-card encrypt-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-lock"></i> Encrypt File</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="drop-zone" id="drop-zone-encrypt">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p>Drag & Drop or Click to Upload</p>
+                                <input type="file" id="file-encrypt" hidden>
+                            </div>
+                            <div class="file-info" id="file-info-encrypt"></div>
+                            <button id="btn-encrypt" class="btn btn-action" disabled>Encrypt & Download</button>
+                        </div>
+                    </div>
+
+                    <div class="card action-card decrypt-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-unlock"></i> Decrypt File</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="drop-zone" id="drop-zone-decrypt">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p>Drag & Drop or Click to Upload</p>
+                                <input type="file" id="file-decrypt" hidden>
+                            </div>
+                            <div class="file-info" id="file-info-decrypt"></div>
+                            <button id="btn-decrypt" class="btn btn-action" disabled>Decrypt & Download</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Secure AES-256 Encryption | Localhost Environment</p>
+             <p> <mark><b><em>&nbsp; Delopoved by Samba Siva Rao&nbsp;</em></b></mark></p>
+        </footer>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
