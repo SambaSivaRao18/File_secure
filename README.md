@@ -1,6 +1,6 @@
 # AES-256 Secure File Encryption & Key-Management System
 
-A cross-platform, Python-based CLI tool for securely encrypting and decrypting files using AES-256 (Fernet).
+A cross-platform, Python-based web application for securely encrypting and decrypting files using AES-256 (Fernet).
 
 ## Features
 - **Strong Encryption**: Uses AES-256 (Fernet) for all file types.
@@ -18,7 +18,7 @@ A cross-platform, Python-based CLI tool for securely encrypting and decrypting f
 
 ## Usage
 
-Run the CLI using `python -m project.cli.main`.
+Run the CLI using `python app.py`.
 
 ### 1. Generate a Key
 ```bash
