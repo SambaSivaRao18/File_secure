@@ -1,58 +1,32 @@
-# AES-256 Secure File Encryption & Key-Management System
+# Secure File Encryption Web App
 
-A cross-platform, Python-based web application for securely encrypting and decrypting files using AES-256 (Fernet).
+A secure, browser-based application for encrypting and decrypting files using AES-256 (Fernet).
 
 ## Features
-- **Strong Encryption**: Uses AES-256 (Fernet) for all file types.
-- **Secure Key Management**: Supports OS Keyring, Environment Variables, and Encrypted Key Files.
-- **Secure Deletion**: Overwrites original files before deletion.
-- **Cross-Platform**: Works on Windows, macOS, and Linux.
+
+- **Web Interface**: Easy-to-use browser-based UI.
+- **Strong Encryption**: Protects files with AES-256 encryption.
+- **Secure Key Management**: Supports generating keys stored in your OS Keyring, Environment Variables, or Encrypted Files.
+- **Secure Wipe**: Automatically wipes original files after encryption to prevent data recovery.
 
 ## Installation
 
-1. Clone the repository.
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+1.  **Clone the repository** (if you haven't already).
+2.  **Install dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
 
 ## Usage
 
-Run the CLI using `python app.py`.
+1.  **Start the Web Server**:
+    ```bash
+    python app.py
+    ```
+2.  **Open the Web Interface**:
+    Open your browser and navigate to: [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
-### 1. Generate a Key
-```bash
-# Default (OS Keyring)
-python -m project.cli.main generate-key
-
-# Environment Variable
-python -m project.cli.main generate-key --storage env
-
-# Encrypted File (Password protected)
-python -m project.cli.main generate-key --storage file
-```
-
-### 2. Encrypt a File
-```bash
-python -m project.cli.main encrypt path/to/file.txt
-# Or specify storage
-python -m project.cli.main encrypt path/to/file.txt --storage file
-```
-This will create `file.txt.enc` and securely delete `file.txt`.
-
-### 3. Decrypt a File
-```bash
-python -m project.cli.main decrypt path/to/file.txt.enc
-```
-This will restore `file.txt`.
-
-### 4. Wipe a File
-```bash
-python -m project.cli.main wipe path/to/sensitive_file.txt
-```
-
-## Testing
-Run the test suite:
-```bash
-python -m pytest project/tests/test_encryption.py
-```
+3.  **Using the App**:
+    - **Generate Key**: First, go to the "Generate Key" section to create your master encryption key.
+    - **Encrypt**: Upload a file to encrypt it. The original will be securely wiped.
+    - **Decrypt**: Upload an encrypted (`.enc`) file to restore it.
